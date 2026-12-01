@@ -31,6 +31,7 @@ function useTilt(max = 8) {
 }
 import { Clock, Heart, Star } from 'lucide-react';
 import { artFor } from '@/brand/art';
+import { Photo } from '@/brand/Photo';
 import { cn } from '@/lib/cn';
 import { money } from '@/lib/api';
 import { Skeleton } from '@/components/ui/Surface';
@@ -65,10 +66,7 @@ export function CategoryTile({ name, sub, onClick, active }: { name: string; sub
         active ? 'border-brand-400 ring-2 ring-brand-100' : 'border-stone-200/80 hover:border-brand-300',
       )}
     >
-      <span className={cn('relative grid size-12 place-items-center rounded-2xl bg-gradient-to-br text-[1.7rem]', art.tint)} aria-hidden>
-        <span className={cn('absolute inset-x-2 bottom-0.5 h-2 rounded-full opacity-60 blur-[6px]', art.glow)} />
-        <span className="relative drop-shadow-sm transition-transform group-hover:scale-110">{art.emoji}</span>
-      </span>
+      <Photo art={art} className="size-14 rounded-2xl ring-2 ring-white shadow-soft" imgClassName="group-hover:scale-110" emojiClassName="text-[1.7rem]" />
       <span className="text-center text-[0.8rem] font-semibold leading-tight text-ink">{name}</span>
       {sub && <span className="text-[0.7rem] text-stone-500">{sub}</span>}
     </motion.button>
@@ -121,11 +119,9 @@ export function BusinessCard({
         style={{ background: tilt.glare }}
       />
       <button type="button" onClick={onOpen} className="block w-full text-left" aria-label={`Open ${b.business_name}`}>
-        <div className={cn('relative grid aspect-[16/10] place-items-center overflow-hidden bg-gradient-to-br', art.tint)}>
-          <span className={cn('absolute bottom-3 h-6 w-2/3 rounded-full opacity-60 blur-xl', art.glow)} aria-hidden />
-          <span className="relative text-[4.2rem] drop-shadow-md transition-transform duration-300 group-hover:scale-110" aria-hidden>
-            {art.emoji}
-          </span>
+        <div className="relative aspect-[16/10] overflow-hidden">
+          <Photo art={art} className="absolute inset-0" imgClassName="group-hover:scale-105" emojiClassName="text-[4.2rem]" />
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 to-transparent" aria-hidden />
           <RatingPill rating={b.avg_rating} count={b.ratings_count} className="absolute bottom-2.5 left-2.5" />
           {!b.is_open_now && (
             <span className="absolute left-2.5 top-2.5 rounded-full bg-ink/80 px-2 py-0.5 text-xs font-semibold text-white">Closed now</span>

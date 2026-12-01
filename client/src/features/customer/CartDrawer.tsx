@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertTriangle, MapPin, ShoppingBag, Store, Trash2, X } from 'lucide-react';
 import { artFor } from '@/brand/art';
+import { Photo } from '@/brand/Photo';
 import { Mascot } from '@/brand/Mascot';
 import { api, money } from '@/lib/api';
 import { Button } from '@/components/ui/Button';
@@ -31,7 +32,7 @@ export function CartButton() {
         initial={ui.bump ? { scale: 1 } : false}
         animate={ui.bump ? { scale: [1, 1.18, 0.95, 1] } : undefined}
         transition={{ duration: 0.45 }}
-        className="relative grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-brand-50"
+        className="relative grid size-10 place-items-center rounded-full text-current transition-colors hover:bg-brand-500/15"
         aria-label={`Open cart, ${count} item${count === 1 ? '' : 's'}`}
       >
         <ShoppingBag className="size-5" />
@@ -158,9 +159,7 @@ export function CartDrawer() {
                                 exit={{ opacity: 0, x: -30, height: 0 }}
                                 className="flex items-center gap-3 px-4 py-3"
                               >
-                                <span className={`grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-2xl ${artFor(it.category).tint}`} aria-hidden>
-                                  {artFor(it.category).emoji}
-                                </span>
+                                <Photo art={artFor(it.category)} className="size-12 shrink-0 rounded-xl" emojiClassName="text-2xl" />
                                 <div className="min-w-0 flex-1">
                                   <p className="truncate text-sm font-semibold text-ink">{it.product_name}</p>
                                   {it.notes && <p className="truncate text-xs text-stone-500">“{it.notes}”</p>}

@@ -163,4 +163,6 @@ and SQL-injection attempts.
 
 - Passwords are stored as plain text by the given schema (the login functions compare plain text), so they
   are not hashed.
-- The database has no image columns; product and business pictures are illustrations chosen by category.
+- The database has no image columns, so product and business pictures are **illustrative stock photos chosen by
+  category** (`client/public/images`, from [Unsplash](https://unsplash.com), Unsplash License). They are not
+  stored in the database and do not show the actual product.

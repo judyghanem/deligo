@@ -171,16 +171,38 @@ function AdminShell({ nav }: { nav: NavItem[] }) {
 }
 
 /** Customer, partner, rider: warm top bar; nav in the header (customer) or a side rail. */
+/** True while the page is scrolled less than `px` (header sits over a full-width galaxy hero). */
+function useAtTop(px: number, enabled: boolean) {
+  const [top, setTop] = useState(true);
+  useEffect(() => {
+    if (!enabled) return;
+    const on = () => setTop(window.scrollY < px);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [px, enabled]);
+  return enabled && top;
+}
+
 export function AppShell({ role, nav, headerExtra }: { role: Role; nav: NavItem[]; headerExtra?: ReactNode }) {
+  const { pathname } = useLocation();
+  // Customer home draws its galaxy hero edge to edge, under a see-through header.
+  const galaxyPage = role === 'customer' && pathname === '/customer';
+  const overGalaxy = useAtTop(300, galaxyPage);
   if (role === 'admin') return <AdminShell nav={nav} />;
   const topNav = role === 'customer';
 
   return (
-    <div className="min-h-dvh bg-paper">
-      <header className="sticky top-0 z-40 border-b border-stone-200/60 bg-paper/85 backdrop-blur-md">
+    <div className="min-h-dvh overflow-x-clip bg-paper">
+      <header
+        className={cn(
+          'sticky top-0 z-40 border-b backdrop-blur-md transition-colors duration-300',
+          overGalaxy ? 'border-transparent bg-transparent text-white' : 'border-stone-200/60 bg-paper/85 text-ink',
+        )}
+      >
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">
           <Link to={HOME_PATH[role]} aria-label="DeliGo home" className="shrink-0">
-            <Logo />
+            <Logo tone={overGalaxy ? 'light' : 'dark'} />
           </Link>
           {topNav && nav.length > 1 ? (
             <nav aria-label="Main" className="hidden items-center gap-7 text-sm font-semibold md:flex">
@@ -193,8 +215,13 @@ export function AppShell({ role, nav, headerExtra }: { role: Role; nav: NavItem[
                     cn(
                       'relative py-5 transition-colors',
                       isActive
-                        ? 'text-brand-700 after:absolute after:bottom-0 after:left-0 after:h-[3px] after:w-full after:rounded-full after:bg-brand-500'
-                        : 'text-ink-soft hover:text-ink',
+                        ? cn(
+                            'after:absolute after:bottom-0 after:left-0 after:h-[3px] after:w-full after:rounded-full',
+                            overGalaxy ? 'text-white after:bg-mint-400' : 'text-brand-700 after:bg-brand-500',
+                          )
+                        : overGalaxy
+                          ? 'text-white/70 hover:text-white'
+                          : 'text-ink-soft hover:text-ink',
                     )
                   }
                 >
@@ -207,7 +234,7 @@ export function AppShell({ role, nav, headerExtra }: { role: Role; nav: NavItem[
           )}
           <div className="ml-auto flex items-center gap-1">
             {headerExtra}
-            <UserChip />
+            <UserChip dark={overGalaxy} />
           </div>
         </div>
       </header>

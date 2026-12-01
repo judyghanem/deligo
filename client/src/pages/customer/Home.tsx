@@ -53,15 +53,16 @@ export default function CustomerHomePage() {
 
   return (
     <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden rounded-panel bg-[#120B33] px-6 py-8 text-white sm:px-10 sm:py-10">
-        <NightBackdrop className="absolute inset-0" density={0.7} />
-        <div className="relative flex items-center gap-6">
+      {/* Hero: edge-to-edge galaxy that starts under the (see-through) header and fades into the page */}
+      <section className="relative left-1/2 -mt-[5.5rem] w-screen -translate-x-1/2 overflow-hidden bg-[#120B33] pb-28 pt-[7.5rem] text-white sm:pb-32 sm:pt-[8.5rem]">
+        <NightBackdrop className="absolute inset-0" density={1.1} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent via-[#f4f1ff]/40 to-[#f4f1ff]" aria-hidden />
+        <div className="relative mx-auto flex max-w-7xl items-center gap-6 px-4 sm:px-6">
           <div className="min-w-0 flex-1">
             {isPending ? (
               <Skeleton className="h-10 w-72 bg-white/10" />
             ) : (
-              <h1 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-[2.5rem]">
+              <h1 className="font-display text-[2.2rem] font-bold leading-tight tracking-[-0.03em] sm:text-[3.2rem]">
                 {greeting()}, {prof!.customer_name.split(' ')[0]} <span aria-hidden>👋</span>
               </h1>
             )}
@@ -103,8 +104,9 @@ export default function CustomerHomePage() {
               </Button>
             </form>
           </div>
-          <div className="hidden shrink-0 md:block">
-            <Mascot pose="happy" size={150} interactive />
+          <div className="relative hidden shrink-0 md:block">
+            <div className="absolute inset-x-4 bottom-2 h-10 rounded-[50%] bg-brand-500/50 blur-2xl" aria-hidden />
+            <Mascot pose="delivery" size={300} interactive />
           </div>
         </div>
       </section>

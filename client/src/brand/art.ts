@@ -3,7 +3,28 @@
 // category / food category / business type names the database returns.
 // Nothing here is stored as data or sent to the server.
 
-export type Art = { emoji: string; tint: string; glow: string };
+export type Art = { emoji: string; tint: string; glow: string; photo: string };
+
+// Stock photos (Unsplash License) in client/public/images, chosen by category.
+// Illustrative only: they are not stored in the database and do not show the real product.
+const PHOTO: Record<string, string> = {
+  pizza: 'pizza',
+  sushi: 'sushi',
+  seafood: 'sushi',
+  desserts: 'desserts',
+  grill: 'grill',
+  grills: 'grill',
+  sandwiches: 'sandwiches',
+  soups: 'soups',
+  'main dishes': 'main-dishes',
+  'fast food': 'main-dishes',
+  painkillers: 'painkillers',
+  vitamins: 'vitamins',
+  hygiene: 'hygiene',
+  pharmacy: 'pharmacy',
+  retail: 'pharmacy',
+  restaurant: 'restaurant',
+};
 
 const TINTS = [
   // lavender, mint, sky, lavender-deep, blush, warm cream (warm tones are the minority)
@@ -55,5 +76,7 @@ export function artFor(...keys: (string | null | undefined)[]): Art {
   const name = keys.find((k) => k && EMOJI[k.toLowerCase()]) ?? keys.find(Boolean) ?? 'other';
   const emoji = EMOJI[name.toLowerCase()] ?? '🛍️';
   const t = TINTS[hash(name.toLowerCase()) % TINTS.length];
-  return { emoji, ...t };
+  const photoKey = keys.find((k) => k && PHOTO[k.toLowerCase()]);
+  const photo = `/images/${photoKey ? PHOTO[photoKey.toLowerCase()] : 'restaurant'}.webp`;
+  return { emoji, ...t, photo };
 }

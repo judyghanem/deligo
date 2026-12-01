@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Pencil, Plus, Search, Tag } from 'lucide-react';
 import { productSchema, type MyProduct } from '@deligo/shared';
 import { artFor } from '@/brand/art';
+import { Photo } from '@/brand/Photo';
 import { api, money } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { useZodForm } from '@/lib/useZodForm';
@@ -119,9 +120,7 @@ function ProductTile({ p, suspended, onEdit, onDiscount }: { p: MyProduct; suspe
   return (
     <motion.article layout className={cn('flex flex-col rounded-card border bg-white p-4 shadow-card transition-opacity', p.is_available ? 'border-stone-200/80' : 'border-dashed border-stone-300 opacity-75')}>
       <div className="flex items-start gap-3">
-        <span className={cn('grid size-14 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-3xl', art.tint)} aria-hidden>
-          {art.emoji}
-        </span>
+        <Photo art={art} className="size-16 shrink-0 rounded-xl" emojiClassName="text-3xl" />
         <div className="min-w-0 flex-1">
           <p className="truncate font-bold text-ink">{p.product_name}</p>
           <p className="text-xs font-semibold text-brand-700">{p.category}</p>

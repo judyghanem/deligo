@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { AlertTriangle, ArrowLeft, Clock, Globe, MapPin, MessageSquareText, Phone, Star, Truck } from 'lucide-react';
 import { artFor } from '@/brand/art';
+import { Photo } from '@/brand/Photo';
 import { Mascot } from '@/brand/Mascot';
 import { money } from '@/lib/api';
 import { cn } from '@/lib/cn';
@@ -54,12 +55,11 @@ export default function BusinessPage() {
 
       {/* Hero */}
       <section className="relative overflow-hidden rounded-panel border border-stone-200/80 bg-white shadow-card">
-        <div className={cn('relative grid h-44 place-items-center overflow-hidden bg-gradient-to-br sm:h-52', art.tint)}>
-          <div className="bg-dots absolute inset-0 opacity-60" aria-hidden />
-          <span className={cn('absolute bottom-8 h-10 w-56 rounded-full opacity-60 blur-2xl', art.glow)} aria-hidden />
-          <motion.span initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="relative text-[6.5rem] drop-shadow-xl" aria-hidden>
-            {art.emoji}
-          </motion.span>
+        <div className="relative h-52 overflow-hidden sm:h-64">
+          <motion.div initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 0.8 }} className="absolute inset-0">
+            <Photo art={art} className="size-full" emojiClassName="text-[6.5rem]" />
+          </motion.div>
+          <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" aria-hidden />
           <div className="absolute right-4 top-4">
             <FavoriteHeart type="Business" id={b.business_id} initial={b.is_favorite} label={b.business_name} className="size-11" />
           </div>

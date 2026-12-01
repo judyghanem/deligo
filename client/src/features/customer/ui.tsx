@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Heart, Minus, Plus, Star } from 'lucide-react';
 import type { ProductRow } from '@deligo/shared';
 import { artFor } from '@/brand/art';
+import { Photo } from '@/brand/Photo';
 import { money } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { Modal } from '@/components/ui/Modal';
@@ -204,10 +205,7 @@ export function ProductCard({ p, showBusiness, compact }: { p: ProductRow; showB
         className="group flex overflow-hidden rounded-card border border-stone-200/80 bg-white shadow-card transition-shadow hover:shadow-[0_18px_40px_-20px_rgb(76_29_149/0.45)]"
       >
         <button type="button" onClick={() => setOpen(true)} className="flex min-w-0 flex-1 items-stretch text-left" aria-label={`View ${p.product_name}`}>
-          <span className={cn('relative grid shrink-0 place-items-center bg-gradient-to-br', art.tint, compact ? 'w-20' : 'w-24 sm:w-28')} aria-hidden>
-            <span className={cn('absolute bottom-3 h-4 w-10 rounded-full opacity-60 blur-lg', art.glow)} />
-            <span className={cn('relative drop-shadow transition-transform duration-300 group-hover:scale-110', compact ? 'text-4xl' : 'text-[2.6rem]')}>{art.emoji}</span>
-          </span>
+          <Photo art={art} className={cn('shrink-0', compact ? 'w-20' : 'w-24 sm:w-28')} imgClassName="group-hover:scale-110" emojiClassName={compact ? 'text-4xl' : 'text-[2.6rem]'} />
           <span className="flex min-w-0 flex-1 flex-col gap-1 p-3.5">
             <span className="truncate font-bold text-ink">{p.product_name}</span>
             {showBusiness ? (
@@ -246,10 +244,8 @@ function AddToCartSheet({ product: p, open, onClose, orderable }: { product: Pro
   const art = artFor(p.category);
   return (
     <Modal open={open} onClose={onClose} title={p.product_name} description={<span className="font-semibold text-brand-700">{p.business_name}</span>}>
-      <div className={cn('relative grid h-40 place-items-center overflow-hidden rounded-card bg-gradient-to-br', art.tint)}>
-        <span className={cn('absolute bottom-6 h-8 w-32 rounded-full opacity-60 blur-xl', art.glow)} />
-        <span className="relative text-[5.5rem] drop-shadow-lg">{art.emoji}</span>
-      </div>
+      <Photo art={art} className="h-48 rounded-card" emojiClassName="text-[5.5rem]" />
+      <p className="mt-1.5 text-[0.7rem] text-stone-400">Illustration · photo for this category</p>
       {p.description && <p className="mt-4 text-sm text-ink-soft">{p.description}</p>}
       <div className="mt-4 flex items-center justify-between">
         <Price final={p.final_price} original={p.price} className="text-lg" />
