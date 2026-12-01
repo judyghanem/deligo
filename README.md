@@ -11,6 +11,18 @@ Milestone 2 procedure, function or view.** The website does not re-implement any
 
 ---
 
+## ▶ Quick start (Windows)
+
+1. Make sure **SQL Server** (Express is fine), **ODBC Driver 18 for SQL Server** and **Node.js LTS** are installed (links in section 1).
+2. Unzip the project and **double-click `START-DELIGO.bat`**.
+
+The first run checks those tools (and tells you exactly what is missing), installs the packages, creates
+`server\.env`, and creates the database from the Milestone 2 script, the seed data and `Team_128.sql`.
+Then the website opens at **http://localhost:5173**. Keep the black window open while you use it.
+Later runs just start it. `RESET-DATABASE.bat` rebuilds the database from the seed (asks first).
+
+The sections below are the same steps done by hand.
+
 ## 1. What you need
 
 | Tool | Notes |
