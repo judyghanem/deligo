@@ -193,11 +193,53 @@ export function Price({ final, original, className }: { final: number; original?
 
 /* ------------------------------------------------------------------ product card + add sheet */
 
-export function ProductCard({ p, showBusiness, compact }: { p: ProductRow; showBusiness?: boolean; compact?: boolean }) {
+export function ProductCard({ p, showBusiness, compact, tile }: { p: ProductRow; showBusiness?: boolean; compact?: boolean; tile?: boolean }) {
   const art = artFor(p.category);
   const [open, setOpen] = useState(false);
   const add = useAddToCart();
   const orderable = p.is_orderable !== false && p.is_available !== false;
+  if (tile) {
+    const off = p.price > p.final_price ? Math.round(((p.price - p.final_price) / p.price) * 100) : 0;
+    return (
+      <>
+        <motion.article
+          whileHover={{ y: -3 }}
+          className="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-brand-100 transition-shadow hover:shadow-[0_18px_40px_-20px_rgb(76_29_149/0.5)]"
+        >
+          <button type="button" onClick={() => setOpen(true)} className="flex flex-1 flex-col text-left" aria-label={`View ${p.product_name}`}>
+            <span className="relative block aspect-square overflow-hidden">
+              <Photo art={art} className="size-full" imgClassName="group-hover:scale-110" emojiClassName="text-5xl" />
+              {off > 0 && (
+                <span className="absolute left-0 top-2 rounded-r-full bg-gradient-to-r from-coral-500 to-sun-500 px-2 py-0.5 text-[0.7rem] font-extrabold text-white">-{off}%</span>
+              )}
+            </span>
+            <span className="flex flex-1 flex-col gap-0.5 p-2.5 pr-11">
+              <span className="line-clamp-2 text-[0.82rem] font-semibold leading-snug text-ink">{p.product_name}</span>
+              {showBusiness && <span className="truncate text-[0.7rem] font-semibold text-brand-700">{p.business_name}</span>}
+              <span className="mt-auto flex flex-wrap items-baseline gap-x-1 pt-1">
+                <span className="font-display text-[1.05rem] font-extrabold text-coral-600 tabular">{money(p.final_price)}</span>
+                {off > 0 && <span className="text-[0.7rem] text-stone-400 line-through tabular">{money(p.price)}</span>}
+              </span>
+            </span>
+          </button>
+          <div className="absolute right-2 top-2">
+            <FavoriteHeart type="Product" id={p.product_id} initial={!!p.is_favorite} label={p.product_name} className="size-8" />
+          </div>
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.85 }}
+            disabled={!orderable || add.isPending}
+            onClick={() => add.mutate({ product_id: p.product_id, quantity: 1 })}
+            className="absolute bottom-2.5 right-2.5 grid size-8 place-items-center rounded-full bg-gradient-to-br from-brand-600 to-brand-700 text-white shadow-brand disabled:opacity-40"
+            aria-label={`Add one ${p.product_name} to cart`}
+          >
+            <Plus className="size-4" />
+          </motion.button>
+        </motion.article>
+        <AddToCartSheet product={p} open={open} onClose={() => setOpen(false)} orderable={orderable} />
+      </>
+    );
+  }
   return (
     <>
       <motion.article

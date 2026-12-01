@@ -113,12 +113,13 @@
   }
   body {
     /* Not plain white: soft lavender wash with violet/mint glows and a fine dot texture. */
-    background-color: #f4f1ff;
+    background-color: #e6dcff;
     background-image:
-      radial-gradient(60rem 40rem at 0% 0%, rgb(196 181 253 / 0.35), transparent 60%),
-      radial-gradient(50rem 36rem at 100% 10%, rgb(45 212 191 / 0.14), transparent 60%),
-      radial-gradient(rgb(76 29 149 / 0.08) 1px, transparent 1px);
-    background-size: auto, auto, 22px 22px;
+      radial-gradient(60rem 40rem at 0% 0%, rgb(167 139 250 / 0.55), transparent 60%),
+      radial-gradient(50rem 36rem at 100% 20%, rgb(244 114 182 / 0.22), transparent 60%),
+      radial-gradient(50rem 40rem at 30% 100%, rgb(45 212 191 / 0.22), transparent 60%),
+      radial-gradient(rgb(76 29 149 / 0.12) 1px, transparent 1px);
+    background-size: auto, auto, auto, 22px 22px;
     background-attachment: fixed;
     color: var(--color-ink);
     font-family: var(--font-sans);

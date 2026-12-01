@@ -193,11 +193,11 @@ export function AppShell({ role, nav, headerExtra }: { role: Role; nav: NavItem[
   const topNav = role === 'customer';
 
   return (
-    <div className="min-h-dvh overflow-x-clip bg-paper">
+    <div className="min-h-dvh overflow-x-clip">
       <header
         className={cn(
           'sticky top-0 z-40 border-b backdrop-blur-md transition-colors duration-300',
-          overGalaxy ? 'border-transparent bg-transparent text-white' : 'border-stone-200/60 bg-paper/85 text-ink',
+          overGalaxy ? 'border-transparent bg-transparent text-white' : 'border-stone-200/60 bg-[#ece4ff]/85 text-ink',
         )}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">
