@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+.vite/
+server/uploads/
+coverage/
+# local tooling / build artifacts
+.claude/
+Team_128.zip
+sql/pending/
