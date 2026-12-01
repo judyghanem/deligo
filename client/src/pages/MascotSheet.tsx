@@ -14,6 +14,10 @@ const USE: Record<string, string> = {
   sleepy: 'Empty, inactive',
   package: 'Orders, deliveries',
   delivery: 'Active tracking',
+  wink: 'Tips, thumbs up',
+  cool: 'Top riders, achievements',
+  working: 'Partner and admin tools',
+  foodie: 'Food categories, favorites',
 };
 
 export default function MascotSheet() {
